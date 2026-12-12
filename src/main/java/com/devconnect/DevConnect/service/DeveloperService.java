@@ -2,26 +2,28 @@ package com.devconnect.DevConnect.service;
 
 import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
 import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
-import com.devconnect.DevConnect.model.Developer;
+import com.devconnect.DevConnect.dto.developer.PatchDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.ReplaceDeveloperRequestDTO;
 
 import java.util.List;
-import java.util.Map;
 
 public interface DeveloperService {
 
-    /*
-    Returns all the developers present in the Developer Store
-     */
-    public List<Developer> getAllDevelopers();
+    /** All developers, ordered by id. Empty list when there are none. */
+    List<DeveloperResponseDTO> getAllDevelopers();
 
-    public Developer getDeveloperByID(Long developerId);
+    /** @throws com.devconnect.DevConnect.exception.ResourceNotFoundException if the id does not exist */
+    DeveloperResponseDTO getDeveloperById(Long developerId);
 
-    public List<Developer> getDevelopersBySkill(String skill);
+    /** Developers having the given skill name (case-insensitive). Empty list when none match. */
+    List<DeveloperResponseDTO> getDevelopersBySkill(String skill);
 
-    public DeveloperResponseDTO addDeveloper(CreateDeveloperRequestDTO requestDTO);
+    /** @throws com.devconnect.DevConnect.exception.ConflictException on duplicate email/phone/LinkedIn/GitHub */
+    DeveloperResponseDTO addDeveloper(CreateDeveloperRequestDTO requestDTO);
 
-    public Developer replaceDeveloper(Long developerId, Developer newDeveloper);
+    /** Full update (PUT). */
+    DeveloperResponseDTO replaceDeveloper(Long developerId, ReplaceDeveloperRequestDTO requestDTO);
 
-    public Developer updateDeveloper(Long developerId, Map<String, Object> updatedValues);
-
+    /** Partial update (PATCH): null/omitted fields stay unchanged. */
+    DeveloperResponseDTO updateDeveloper(Long developerId, PatchDeveloperRequestDTO requestDTO);
 }

@@ -1,0 +1,5 @@
+# Copy this file to "local.properties" (same folder as pom.xml) and fill in your values.
+# local.properties is listed in .gitignore, so your password is never committed.
+DB_URL=jdbc:postgresql://localhost:5432/devconnectB
+DB_USERNAME=devconnect_b
+DB_PASSWORD=your_password_here
